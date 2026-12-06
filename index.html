@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive guide to binary search trees, with a step-by-step lab, Python code, and a self-check quiz.">
+  <title>Binary Search Trees | Tree Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">⑂</span> Tree Lab</a>
+      <nav aria-label="Sections">
+        <a href="#lab">Tree lab</a>
+        <a href="#learn">How it works</a>
+        <a href="#code">Python</a>
+        <a href="#complexity">Complexity</a>
+        <a class="nav-quiz" href="#quiz">Self-check</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">An interactive data structures guide</p>
+          <h1 id="page-title">Binary<br><em>search trees.</em></h1>
+          <p class="hero-description">One comparison tells you which branch to follow. Build a tree, trace its decisions, and see what happens when it grows unevenly.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#lab">Open the tree lab</a>
+            <a class="button ghost" href="#learn">Learn the rules</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <div class="figure-top"><span>Search for 6</span><span class="figure-tag">3 comparisons</span></div>
+          <canvas id="hero-tree" role="img" aria-label="To find 6, start at root 8, move left to 3, then right to 6. Other branches are skipped.">Start at 8, take the left branch to 3, then the right branch to 6.</canvas>
+          <figcaption><span>6 &lt; 8</span><span class="path-divider" aria-hidden="true"></span><span>6 &gt; 3</span><span class="path-divider" aria-hidden="true"></span><strong>6 found</strong></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap section lab-section" id="lab" aria-labelledby="lab-title">
+      <div class="section-intro">
+        <div><p class="eyebrow">Interactive demo</p><h2 id="lab-title">The tree lab</h2></div>
+        <p>Grow a seven-key tree one comparison at a time, then try inserting, finding, or deleting a key.</p>
+      </div>
+      <div class="lab-shell">
+        <div class="lab-visual">
+          <div class="lab-head"><h3>Tree view</h3><div class="stats"><span><strong id="tree-size">0</strong> keys</span><span><strong id="tree-height">0</strong> levels</span></div></div>
+          <div class="tree-viewport" tabindex="0" aria-label="Scrollable tree diagram">
+            <canvas id="lab-tree" role="img" aria-label="The tree is empty.">The tree is empty.</canvas>
+          </div>
+          <div class="legend" aria-label="Diagram legend"><span><i class="current-dot"></i> Current</span><span><i class="visited-dot"></i> Visited</span><span><i></i> Other key</span></div>
+        </div>
+        <div class="lab-controls">
+          <div class="sequence-block">
+            <h3>Worked example</h3>
+            <p>Insert these keys in order.</p>
+            <div class="sequence" id="sequence" aria-label="Insertion order"></div>
+          </div>
+          <div class="trace" aria-live="polite" aria-atomic="true">
+            <p class="trace-state" id="trace-state">Worked example · Step 0</p>
+            <p id="trace-message">Start with an empty tree. Select Next to insert 8 at the root.</p>
+          </div>
+          <div class="step-actions">
+            <button type="button" id="previous-step">Previous</button>
+            <button type="button" id="next-step" class="button-primary">Next step</button>
+          </div>
+          <div class="example-actions">
+            <button type="button" class="text-button" id="restart-example">Restart example</button>
+            <button type="button" class="text-button" id="load-example">Load finished tree</button>
+          </div>
+          <div class="custom-block">
+            <h3>Try a key</h3>
+            <label for="key-input">Whole number from −999 to 999</label>
+            <input id="key-input" type="number" min="-999" max="999" step="1" placeholder="e.g. 6" inputmode="numeric" aria-describedby="key-error">
+            <div class="operation-actions" aria-label="Tree operations">
+              <button type="button" data-operation="insert">Insert</button>
+              <button type="button" data-operation="search">Search</button>
+              <button type="button" data-operation="remove">Delete</button>
+            </div>
+            <p id="key-error" class="error" role="status" hidden></p>
+            <button type="button" class="text-button" id="clear-tree">Clear tree</button>
+          </div>
+        </div>
+      </div>
+      <noscript><p>Turn on JavaScript to step through the tree lab, compare input orders, and check quiz answers.</p></noscript>
+    </section>
+
+    <section class="learning" id="learn" aria-labelledby="learn-title">
+      <div class="wrap section">
+        <div class="section-intro"><div><p class="eyebrow">The problem and the rule</p><h2 id="learn-title">Which way do you go?</h2></div><p>A binary search tree keeps keys ordered as you add and remove them. That order lets you skip a whole branch after each comparison.</p></div>
+        <div class="learning-grid">
+          <article class="concept-card everyday">
+            <h3>Finding a locker</h3>
+            <p>Imagine a school hallway with a sign marked 8. Smaller locker numbers are down the left hall, and larger ones are down the right. To find locker 6, go left. At sign 3, go right. The same rule works at every sign.</p>
+            <p class="concept-note">A <strong>key</strong> is the value you compare. The <strong>root</strong> is the node where you begin.</p>
+          </article>
+          <article class="concept-card order-card">
+            <h3>The ordering rule</h3>
+            <div class="order-map" role="img" aria-label="All keys in the left subtree are smaller than node 8. All keys in its right subtree are larger than 8."><span class="rule-root">8</span><span class="rule-branch left-branch">All keys &lt; 8</span><span class="rule-branch right-branch">All keys &gt; 8</span></div>
+            <p>The rule applies to every descendant, including grandchildren. This guide keeps one copy of each key.</p>
+          </article>
+        </div>
+        <div class="operation-grid">
+          <article><h3>Insert</h3><p>Compare at each node. Go left for smaller keys and right for larger ones. Attach the key where the chosen child is empty.</p></article>
+          <article><h3>Search</h3><p>Do the same comparisons until the key matches. Reaching an empty branch means the key is absent.</p></article>
+          <article><h3>Delete</h3><p>Find the key first. Then reconnect the tree according to how many children that node has.</p></article>
+        </div>
+        <div class="delete-panel">
+          <div><h3>Three ways to delete</h3><p>Load the finished tree before trying each deletion separately.</p></div>
+          <div class="delete-cases" aria-label="Load a deletion example">
+            <button type="button" data-delete-example="4"><strong>Leaf</strong><span>Delete 4. Remove it directly.</span></button>
+            <button type="button" data-delete-example="10"><strong>One child</strong><span>Delete 10. Put its child 14 in its place.</span></button>
+            <button type="button" data-delete-example="8"><strong>Two children</strong><span>Delete 8. Replace it with its in-order successor, 10, then remove 10 from its old spot.</span></button>
+          </div>
+          <p class="concept-note">The <strong>in-order successor</strong> is the smallest key in the right subtree. Find it by taking one right step, then going left as far as possible.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section balance-section" id="balance" aria-labelledby="balance-title">
+      <div class="section-intro"><div><p class="eyebrow">Insertion order</p><h2 id="balance-title">Why balance matters</h2></div><p>Both trees hold the same seven keys. Their shape determines how many comparisons a search can take.</p></div>
+      <div class="balance-grid">
+        <article class="balance-card"><div class="balance-head"><h3>Sorted input</h3><span class="height-tag" id="sorted-height">7 levels</span></div><p class="balance-sequence" id="sorted-sequence">1, 3, 4, 6, 8, 10, 14</p><canvas id="sorted-tree" role="img" aria-label="Sorted input forms a chain of seven nodes.">Sorted input forms a chain of seven nodes.</canvas></article>
+        <article class="balance-card"><div class="balance-head"><h3>Shuffled input</h3><span class="height-tag" id="shuffled-height">4 levels</span></div><p class="balance-sequence" id="shuffled-sequence">8, 3, 10, 1, 6, 14, 4</p><canvas id="shuffled-tree" role="img" aria-label="The example order forms a tree with four levels.">This order forms a tree with four levels.</canvas></article>
+      </div>
+      <div class="balance-footer"><p id="balance-summary" aria-live="polite">The deepest search takes 7 comparisons in the sorted tree and 4 in this shuffled tree.</p><button type="button" id="shuffle" class="outline-button">Shuffle again</button></div>
+      <p class="concept-note">Shuffling can help on average. A self-balancing tree actively keeps its height small.</p>
+    </section>
+
+    <section class="code-section" id="code" aria-labelledby="code-title">
+      <div class="wrap section">
+        <div class="section-intro"><div><p class="eyebrow">Reference implementation</p><h2 id="code-title">Read the Python</h2></div><p>Follow the same comparisons in Python. The example uses recursion and keeps one copy of each key.</p></div>
+        <div class="code-grid">
+          <div class="code-window"><div class="code-toolbar"><strong>bst.py</strong><button type="button" id="copy-code" hidden>Copy code</button></div><pre class="python-pre" tabindex="0"><code id="python-code">Python source is available from the download link.</code></pre></div>
+          <div class="sample">
+            <h3>Sample run</h3>
+            <p>Insert <code>8, 3, 10, 1, 6, 14, 4</code>, search for <code>6</code> and <code>7</code>, then delete <code>1</code>, <code>10</code>, and <code>8</code>.</p>
+            <pre class="sample-output" id="sample-output" tabindex="0">Inserted [8, 3, 10, 1, 6, 14, 4]
+In order [1, 3, 4, 6, 8, 10, 14]
+Search 6 True
+Search 7 False
+After deleting 1 [3, 4, 6, 8, 10, 14]
+After deleting 10 [3, 4, 6, 8, 14]
+After deleting 8 [3, 4, 6, 14]</pre>
+            <a href="bst.py" class="button outline-button" download>Download Python</a>
+            <p class="concept-note">The AI-assisted reference is marked in the file. The assignment calls for a student-written implementation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section complexity-section" id="complexity" aria-labelledby="complexity-title">
+      <div class="section-intro"><div><p class="eyebrow">Big-O analysis</p><h2 id="complexity-title">The cost of a path</h2></div><p>Let <em>n</em> be the number of keys and <em>h</em> the height in levels. A search follows one path. Even a two-child deletion follows a single downward route to the successor.</p></div>
+      <div class="table-wrap" tabindex="0" aria-label="Scrollable complexity table">
+        <table><caption class="sr-only">Time and auxiliary space for the recursive Python implementation</caption>
+          <thead><tr><th scope="col">Operation</th><th scope="col">Best</th><th scope="col">Average*</th><th scope="col">Worst</th></tr></thead>
+          <tbody><tr><th scope="row">Insert time</th><td><code>O(1)</code></td><td><code>O(log n)</code></td><td><code>O(n)</code></td></tr><tr><th scope="row">Search time</th><td><code>O(1)</code></td><td><code>O(log n)</code></td><td><code>O(n)</code></td></tr><tr><th scope="row">Delete time</th><td><code>O(1)</code></td><td><code>O(log n)</code></td><td><code>O(n)</code></td></tr><tr><th scope="row">Extra stack space per operation</th><td><code>O(1)</code></td><td><code>O(log n)</code></td><td><code>O(n)</code></td></tr></tbody>
+        </table>
+      </div>
+      <p class="concept-note">*Average assumes a tree built from a uniformly random insertion order. The worst case is a chain. Each operation uses at most <code>O(h)</code> time and the recursive Python version keeps at most <code>O(h)</code> extra stack frames. The tree itself uses <code>O(n)</code> storage in all cases.</p>
+      <p class="concept-note">Best case examples include inserting next to the root, finding the root, and deleting a root with at most one child. Listing every key in sorted order takes <code>O(n)</code> time and uses <code>O(n)</code> space for the returned list.</p>
+      <div class="comparison-grid">
+        <article class="concept-card"><h3>Compare with binary search on an array</h3><p>Binary search on a sorted array takes <code>O(log n)</code> comparisons in the worst case. Keeping an array sorted during an insert or delete can require shifting <code>O(n)</code> items. A balanced search tree can find and update keys in <code>O(log n)</code> time. <a href="#source-mit">MIT lecture notes</a></p></article>
+        <article class="concept-card"><h3>In real software</h3><p>Java’s <code>TreeMap</code> stores key–value pairs in a self-balancing red-black tree. Its keys stay sorted, and operations such as <code>get</code>, <code>put</code>, and <code>remove</code> have guaranteed logarithmic cost. <a href="#source-oracle">Java API documentation</a></p></article>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="quiz" aria-labelledby="quiz-title">
+      <div class="wrap section">
+        <div class="section-intro"><div><p class="eyebrow">Self-check</p><h2 id="quiz-title">Test your understanding</h2></div><p>Choose an answer to get immediate feedback. You can try each question again.</p></div>
+        <div id="quiz-list" class="quiz-list"></div>
+        <div class="quiz-footer"><p id="quiz-score" aria-live="polite">0 of 4 correct</p><button type="button" id="reset-quiz" class="outline-button">Reset quiz</button></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">⑂</span> Tree Lab</a><p>Binary search trees</p></div>
+        <div id="sources">
+          <h2>Sources</h2>
+          <ol>
+            <li>Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. <a href="https://mitpress.ublish.com/book/introduction-to-algorithms-4" target="_blank" rel="noopener noreferrer"><cite>Introduction to Algorithms</cite>, 4th ed., chapters 12–13</a>.</li>
+            <li>Pat Morin. <cite>Open Data Structures</cite>. <a href="https://opendatastructures.org/ods-java/6_2_BinarySearchTree_Unbala.html" target="_blank" rel="noopener noreferrer">Unbalanced binary search trees</a> and <a href="https://opendatastructures.org/ods-java/7_1_Random_Binary_Search_Tr.html" target="_blank" rel="noopener noreferrer">random binary search trees</a>.</li>
+            <li id="source-mit">MIT OpenCourseWare. <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/mit6_006f11_lec05/" target="_blank" rel="noopener noreferrer"><cite>Binary Search Trees, BST Sort</cite></a>.</li>
+            <li id="source-oracle">Oracle. <a href="https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/TreeMap.html" target="_blank" rel="noopener noreferrer"><cite>TreeMap</cite>, Java SE API</a>.</li>
+          </ol>
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
