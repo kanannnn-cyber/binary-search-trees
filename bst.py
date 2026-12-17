@@ -1,7 +1,3 @@
-# AI-assisted study reference for binary search trees.
-# Use this example to understand the algorithm and write your own submission.
-
-
 class Node:
     def __init__(self, key):
         self.key = key
@@ -10,7 +6,6 @@ class Node:
 
 
 def insert(root, key):
-    """Insert a key and return the root of the updated subtree."""
     if root is None:
         return Node(key)
 
@@ -18,12 +13,10 @@ def insert(root, key):
         root.left = insert(root.left, key)
     elif key > root.key:
         root.right = insert(root.right, key)
-    # An equal key is already in the tree. Leave it in place.
     return root
 
 
 def search(root, key):
-    """Return True if the key is in the tree."""
     if root is None:
         return False
     if key == root.key:
@@ -34,39 +27,30 @@ def search(root, key):
 
 
 def delete(root, key):
-    """Delete a key if present and return the root of the updated subtree."""
     if root is None:
         return None
 
     if key < root.key:
         root.left = delete(root.left, key)
-    elif key > root.key:
+        return root
+    if key > root.key:
         root.right = delete(root.right, key)
-    else:
-        # Case 1. A leaf has no children, so its link becomes None.
-        if root.left is None and root.right is None:
-            return None
+        return root
 
-        # Case 2. The single child takes the deleted node's place.
-        if root.left is None:
-            return root.right
-        if root.right is None:
-            return root.left
+    if root.left is None:
+        return root.right
+    if root.right is None:
+        return root.left
 
-        # Case 3. Find the successor, the smallest key in the right subtree.
-        successor = root.right
-        while successor.left is not None:
-            successor = successor.left
-
-        # Copy that key here and remove its original occurrence.
-        root.key = successor.key
-        root.right = delete(root.right, successor.key)
-
+    successor = root.right
+    while successor.left is not None:
+        successor = successor.left
+    root.key = successor.key
+    root.right = delete(root.right, successor.key)
     return root
 
 
 def inorder(root):
-    """Collect the keys in ascending order."""
     keys = []
 
     def visit(node):
